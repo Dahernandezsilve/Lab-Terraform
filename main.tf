@@ -32,16 +32,16 @@ resource "docker_image" "extractor_img" {
 }
 
 resource "docker_container" "extractor" {
-  name         = "ml-extractor"
-  image        = docker_image.extractor_img.image_id
-  restart      = "no"
-  must_run     = false
+  name     = "ml-extractor"
+  image    = docker_image.extractor_img.image_id
+  restart  = "no"
+  must_run = false
   networks_advanced { name = docker_network.ml_net.name }
 
   volumes {
-    volume_name   = docker_volume.artifacts.name
+    volume_name    = docker_volume.artifacts.name
     container_path = "/data"
-    read_only     = false
+    read_only      = false
   }
 
   command = ["python", "/app/extract.py", "--out", "/data/titanic.csv"]
@@ -55,7 +55,7 @@ resource "docker_image" "trainer_img" {
   build {
     context    = "${path.module}/trainer"
     dockerfile = "Dockerfile"
-    build_args  = { CACHE_BUST = timestamp() }
+    build_args = { CACHE_BUST = timestamp() }
   }
 }
 
